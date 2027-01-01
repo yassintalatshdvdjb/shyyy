@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b001b">
+<title>Sherin ❤️ Yassin</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  color: #fff0f4;
+  background:
+    radial-gradient(ellipse at top, #a51a50, #4b001b 65%, #21000e);
+  overflow-x: hidden;
+}
+
+main {
+  width: min(92%, 470px);
+  margin: auto;
+  padding: 30px 0 50px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+.small {
+  color: #ffc2d2;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.sub {
+  color: #ffd4df;
+  line-height: 1.9;
+}
+
+.panel {
+  background: #ffffff12;
+  border: 1px solid #ffc4d344;
+  border-radius: 22px;
+  padding: 20px;
+  margin: 18px 0;
+  box-shadow: 0 12px 35px #16000b44;
+}
+
+.panel h2 {
+  color: #ffd3df;
+}
+
+.message {
+  line-height: 2;
+  font-size: 16px;
+  white-space: pre-line;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 24px;
+  background: linear-gradient(90deg,#ff9db8,#ff6b98);
+  color: #51001e;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 10px 4px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* شاشة كلمة السر */
+
+.password-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #390016;
+}
+
+.password-card {
+  width: min(100%,390px);
+  padding: 28px 22px;
+  text-align: center;
+  border: 1px solid #ffc4d355;
+  border-radius: 24px;
+  background: #ffffff12;
+}
+
+.password-card input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #ffd3df;
+  text-align: center;
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+#error {
+  color: #ffd0dc;
+  font-size: 13px;
+}
+
+/* القلب */
+
+.heart-wrap {
+  margin: 35px auto;
+  position: relative;
+  width: 220px;
+  height: 200px;
+  display: grid;
+  place-items: center;
+}
+
+.heart {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  background: #e52b69;
+  transform: rotate(-45deg);
+  animation: pulse 1.8s infinite;
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  width: 120px;
+  height: 120px;
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.heart:before {
+  top: -60px;
+}
+
+.heart:after {
+  left: 60px;
+}
+
+.heart-content {
+  position: absolute;
+  z-index: 2;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+@keyframes pulse {
+  50% { scale: 1.1; }
+}
+
+/* القلوب المتحركة */
+
+.float {
+  position: fixed;
+  top: -30px;
+  color: #ff9ab7;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* الصور */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.photo-card {
+  margin: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ffffff12;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.photo-card figcaption {
+  padding: 10px;
+  font-size: 13px;
+}
+
+/* عرض الصورة */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000e;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+@media(max-width:350px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الدخول -->
+
+<div id="passwordScreen" class="password-screen">
+  <div class="password-card">
+    <div style="font-size:45px">🔐❤️</div>
+    <div class="small">A PRIVATE SURPRISE</div>
+    <h1>Sherin ❤️</h1>
+    <p class="sub">المفاجأة مستنياكي...</p>
+
+    <input
+      id="passwordInput"
+      type="password"
+      placeholder="اكتبي كلمة السر"
+      autocomplete="off"
+    >
+
+    <button id="unlockButton">
+      افتحي المفاجأة ❤️
+    </button>
+
+    <div id="error"></div>
+  </div>
+</div>
+
+<main>
+
+  <div class="small">A LITTLE SURPRISE FOR YOU</div>
+
+  <h1>إلى Sherin ❤️</h1>
+
+  <p class="sub">فيه حاجة صغيرة مخصوص ليكي...</p>
+
+  <div class="heart-wrap">
+    <div class="heart"></div>
+    <div class="heart-content">S ♡ Y</div>
+  </div>
+
+  <button id="openButton">
+    ابدأي الحكاية ❤️
+  </button>
+
+  <section id="story" class="hidden">
+
+    <!-- تاريخ البداية -->
+
+    <div class="panel">
+      <div class="small">OUR STORY BEGINS</div>
+
+      <h2>بدايتنا كانت يوم ❤️</h2>
+
+      <h1 style="direction:ltr">
+        15 / 09 / 2026
+      </h1>
+
+      <p>ومن اليوم ده بدأت حكاية ليها مكانة خاصة ✨</p>
+
+      <p>عدّى على بدايتنا</p>
+
+      <h1 id="days">0</h1>
+      يوم ❤️
+    </div>
+
+    <!-- الرسالة الأولى -->
+
+    <div class="panel">
+      <h2>رسالة من Yassin لـ Sherin 💌</h2>
+
+      <div class="message">
+شيرين،
+
+حبيت أعملك حاجة مختلفة وبسيطة مخصوص ليكي.
+
+وجودك بيخلّي للحاجات العادية معنى أحلى،
+وأتمنى دايمًا تشوفي قد إيه إنتِ شخص مميز.
+
+من Yassin ❤️
+      </div>
+    </div>
+
+    <!-- الرسالة الثانية -->
+
+    <div class="panel">
+      <h2>حاجة صغيرة عايز أقولها</h2>
+
+      <div class="message">
+مش لازم تكون مناسبة كبيرة عشان أقولك
+إنك تستاهلي كل الكلام الحلو.
+
+أتمنى يومك يكون جميل،
+وتفضلي دايمًا مبسوطة ✨
+      </div>
+    </div>
+
+    <!-- الصور -->
+
+    <div class="panel">
+      <h2>Our Memories 📸❤️</h2>
+
+      <div class="gallery">
+
+        <figure class="photo-card">
+          <img src="photo1.jpg" alt="ذكرياتنا">
+          <figcaption>ذكرياتنا ❤️</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img src="photo2.jpg" alt="ذكرياتنا">
+          <figcaption>لحظة حلوة 💗</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img src="photo3.jpg" alt="تفاصيلنا">
+          <figcaption>تفاصيل صغيرة ❤️</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img src="photo4.jpg" alt="وردة">
+          <figcaption>وردة ليكي 🌹</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img src="photo5.jpg" alt="مشوارنا">
+          <figcaption>مشوارنا ✨</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img src="photo6.jpg" alt="لحظاتنا">
+          <figcaption>يوم جميل 💗</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img src="photo7.jpg" alt="ذكرياتنا">
+          <figcaption>دايمًا ذكرى حلوة ❤️</figcaption>
+        </figure>
+
+      </div>
+    </div>
+
+    <!-- المفاجأة الأخيرة -->
+
+    <button id="moreButton">
+      اضغطي هنا كمان 💗
+    </button>
+
+    <div id="lastMessage" class="panel hidden">
+      <h2>For Sherin 🌹</h2>
+
+      <div class="message">
+You are special.
+
+With love,
+Yassin ❤️
+      </div>
+
+      <div style="font-size:35px">
+        🌹 💗 🌹
+      </div>
+    </div>
+
+  </section>
+
+  <div style="margin-top:30px;color:#ffc2d2">
+    Made with love ❤️
+  </div>
+
+  <footer>Yassin → Sherin</footer>
+
+</main>
+
+<!-- تكبير الصور -->
+
+<div id="lightbox" class="lightbox hidden">
+  <img id="largeImage" alt="صورة مكبرة">
+</div>
+
+<script>
+
+// عناصر الصفحة
+
+const passwordScreen =
+  document.getElementById("passwordScreen");
+
+const passwordInput =
+  document.getElementById("passwordInput");
+
+const error =
+  document.getElementById("error");
+
+const story =
+  document.getElementById("story");
+
+// كلمة السر
+
+function unlock() {
+  const value = passwordInput.value.trim().toLowerCase();
+
+  if (value === "shy") {
+    passwordScreen.classList.add("hidden");
+    passwordInput.value = "";
+  } else {
+    error.textContent = "كلمة السر مش صحيحة ❤️";
+    passwordInput.value = "";
+    passwordInput.focus();
+  }
+}
+
+document.getElementById("unlockButton")
+  .addEventListener("click", unlock);
+
+passwordInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") unlock();
+});
+
+// بداية الحكاية
+
+document.getElementById("openButton")
+  .addEventListener("click", () => {
+    story.classList.remove("hidden");
+
+    document.getElementById("openButton")
+      .classList.add("hidden");
+
+    story.scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+
+// حساب الأيام
+
+function updateDays() {
+  const start = Date.UTC(2026, 8, 15);
+
+  const now = new Date();
+
+  const today = Date.UTC(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  const difference = Math.floor(
+    (today - start) / 86400000
+  );
+
+  document.getElementById("days").textContent =
+    Math.max(0, difference);
+}
+
+updateDays();
+
+// المفاجأة الأخيرة
+
+document.getElementById("moreButton")
+  .addEventListener("click", () => {
+
+    document.getElementById("lastMessage")
+      .classList.remove("hidden");
+
+    document.getElementById("moreButton")
+      .classList.add("hidden");
+
+    document.getElementById("lastMessage")
+      .scrollIntoView({
+        behavior: "smooth"
+      });
+  });
+
+// القلوب المتحركة
+
+for (let i = 0; i < 25; i++) {
+
+  const heart = document.createElement("span");
+
+  heart.className = "float";
+
+  heart.textContent = ["♥", "♡", "✦"][i % 3];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.animationDuration =
+    (7 + Math.random() * 10) + "s";
+
+  heart.style.animationDelay =
+    (-Math.random() * 15) + "s";
+
+  heart.style.fontSize =
+    (12 + Math.random() * 18) + "px";
+
+  document.body.appendChild(heart);
+}
+
+// تكبير الصور عند الضغط عليها
+
+const lightbox = document.getElementById("lightbox");
+const largeImage = document.getElementById("largeImage");
+
+document.querySelectorAll(".photo-card img")
+  .forEach(img => {
+
+    img.addEventListener("click", () => {
+      largeImage.src = img.src;
+      lightbox.classList.remove("hidden");
+    });
+
+  });
+
+lightbox.addEventListener("click", () => {
+  lightbox.classList.add("hidden");
+  largeImage.src = "";
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    lightbox.classList.add("hidden");
+    largeImage.src = "";
+  }
+});
+
+</script>
+
+</body>
+</html>
